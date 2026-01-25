@@ -28,6 +28,16 @@
       --max: 1200px;
     }
 
+    html.dark-mode{
+      --bg:#1a1a1a;
+      --surface:#2a2a2a;
+      --text:#e0e0e0;
+      --muted:#a0a0a0;
+      --muted2:#888888;
+      --border:#404040;
+      --brand:#5fa3d9;
+    }
+
     *{ box-sizing:border-box; }
     html{ scroll-behavior:smooth; }
     body{
@@ -86,6 +96,33 @@
       gap:12px;
       flex-wrap:wrap;
       justify-content:flex-end;
+    }
+
+    /* Dark mode toggle */
+    .theme-toggle{
+      display:flex;
+      gap:6px;
+      align-items:center;
+      border:1px solid var(--border);
+      background:var(--surface);
+      padding:4px;
+      border-radius:999px;
+      cursor:pointer;
+    }
+    .theme-toggle button{
+      border:0;
+      background:transparent;
+      padding:7px 10px;
+      font-size:12px;
+      border-radius:999px;
+      cursor:pointer;
+      color:var(--muted);
+      font-weight:600;
+      transition:.15s ease;
+    }
+    .theme-toggle button.active{
+      background:var(--accent-soft);
+      color:var(--accent);
     }
 
     /* Language toggle */
@@ -370,8 +407,15 @@
       padding:12px 12px;
       border:1px solid var(--border);
       border-radius:6px;
-      background:#fff;
+      background:var(--surface);
       margin:10px 0;
+      transition:all .2s ease;
+      cursor:default;
+    }
+    .item:hover{
+      border-color:var(--accent);
+      box-shadow: 0 4px 12px rgba(199, 37, 78, 0.12);
+      transform:translateY(-2px);
     }
     .item .t{ margin:0; color:var(--text); font-weight:700; font-size:13px; }
     .item .m{ margin:4px 0 0; font-size:12px; color:var(--muted); line-height:1.5; }
@@ -431,6 +475,11 @@
         <div class="lang" aria-label="Idioma">
           <button id="btn-pt" class="active" type="button">PT</button>
           <button id="btn-en" type="button">EN</button>
+        </div>
+
+        <div class="theme-toggle" aria-label="Tema">
+          <button id="btn-light" class="active" type="button">☀️</button>
+          <button id="btn-dark" type="button">🌙</button>
         </div>
 
         <nav class="nav" aria-label="Navegação principal">
@@ -525,12 +574,11 @@
         <h3 style="margin:20px 0 8px; font-size:11px;" data-lang="pt">Perfis académicos</h3>
         <h3 style="margin:20px 0 8px; font-size:11px;" data-lang="en">Academic profiles</h3>
         <div class="links">
-          <a class="btn" href="http://orcid.org/0000-0003-0160-9486" target="_blank" rel="noopener">ORCID</a>
-          <a class="btn" href="https://www.scopus.com/authid/detail.uri?authorId=6701821303" target="_blank" rel="noopener">Scopus</a>
-          <a class="btn" href="https://www.webofscience.com/wos/author/record/1444907" target="_blank" rel="noopener">Web of Science</a>
-          <a class="btn" href="https://www.cienciavitae.pt/portal/pt/AD15-63FE-5361" target="_blank" rel="noopener">Ciência Vitae</a>
-          <a class="btn" href="https://scholar.google.pt/citations?user=CE8nbLYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-          <a class="btn" href="http://econpapers.repec.org/RAS/pve42.htm" target="_blank" rel="noopener">IDEAS/RePEc</a>
+          <a class="btn" href="http://orcid.org/0000-0003-0160-9486" target="_blank" rel="noopener"><span style="color:#A6CE39; font-weight:700; margin-right:6px;">iD</span>ORCID</a>
+          <a class="btn" href="https://www.scopus.com/authid/detail.uri?authorId=6701821303" target="_blank" rel="noopener"><span style="color:#F8981D; margin-right:6px;">⚡</span>Scopus</a>
+          <a class="btn" href="https://www.webofscience.com/wos/author/record/1444907" target="_blank" rel="noopener"><span style="color:#0078D4; margin-right:6px;">⭐</span>Web of Science</a>
+          <a class="btn" href="https://www.cienciavitae.pt/portal/pt/AD15-63FE-5361" target="_blank" rel="noopener"><span style="color:#007BC1; margin-right:6px;">📋</span>Ciência Vitae</a>
+          <a class="btn" href="https://scholar.google.pt/citations?user=CE8nbLYAAAAJ" target="_blank" rel="noopener"><span style="color:#4285F4; margin-right:6px;">🔍</span>Google Scholar</a>
         </div>
 
       </div>
@@ -567,7 +615,7 @@
             She is currently the director of the undergraduate degree in Economics. She has been pro-rector of the UMinho, vice-president of EEG/UMinho, director of the Centre for Research in Economics and Management (NIPE) and director of the Department of Economics, and the Ph.D. and Master programs in Economics.
           </p>
           <p>
-            She also has consultancy experience, namely for the United Nations, the OECD, the North Regional Coordination and Development Commission, the Portuguese Court of Auditors and the Directorate General of Local Governments.
+            She has extensive consultancy experience, including work for the United Nations, the OECD, the Government, the North Regional Coordination and Development Commission, the Portuguese Court of Auditors, and the Directorate General of Local Governments.
           </p>
         </div>
       </div>
@@ -1208,5 +1256,32 @@
   }, { rootMargin: "-45% 0px -50% 0px", threshold: 0.01 });
 
   sections.forEach(s => obs.observe(s));
+
+  // --- Dark mode toggle ---
+  const btnLight = document.getElementById("btn-light");
+  const btnDark = document.getElementById("btn-dark");
+  const html = document.documentElement;
+
+  // Check localStorage for saved preference
+  const savedTheme = localStorage.getItem("theme") || "light";
+  if (savedTheme === "dark") {
+    html.classList.add("dark-mode");
+    btnLight.classList.remove("active");
+    btnDark.classList.add("active");
+  }
+
+  btnLight.addEventListener("click", () => {
+    html.classList.remove("dark-mode");
+    btnLight.classList.add("active");
+    btnDark.classList.remove("active");
+    localStorage.setItem("theme", "light");
+  });
+
+  btnDark.addEventListener("click", () => {
+    html.classList.add("dark-mode");
+    btnLight.classList.remove("active");
+    btnDark.classList.add("active");
+    localStorage.setItem("theme", "dark");
+  });
 </script>
 </html>
