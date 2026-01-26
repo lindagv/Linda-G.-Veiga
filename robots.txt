@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lindagv.github.io/Linda-G.-Veiga/sitemap.xml
