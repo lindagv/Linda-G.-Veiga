@@ -9,6 +9,12 @@ cd "$SCRIPT_DIR"
 # Adicionar alterações
 git add index.html images
 
+# Se não houver nada para publicar, sair sem erro
+if git diff --cached --quiet; then
+  echo "Nada para publicar (sem alterações em index.html/images)."
+  exit 0
+fi
+
 # Commit com mensagem (use argumento ou mensagem padrão)
 if [ -z "$1" ]; then
   git commit -m "Atualiza site"
