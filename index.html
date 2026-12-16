@@ -21,9 +21,7 @@
   <meta name="twitter:title" content="Linda Gonçalves Veiga" />
   <meta name="twitter:description" content="Professor of Economics at the University of Minho." />
   <meta name="twitter:image" content="https://nipe.eeg.uminho.pt/wp-content/uploads/2021/05/linda-veiga.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Schema.org Person -->
   <script type="application/ld+json">
@@ -56,7 +54,7 @@
       --surface:#f8f9fa;
       --text:#1a2332;
       --muted:#5a6c7d;
-      --muted2:#7a8a9a;
+      --muted2:#5f6f80;
       --border:#d9e0e8;
 
       /* NIPE-like accent */
@@ -67,6 +65,24 @@
       --shadow: 0 2px 8px rgba(26, 35, 50, .06);
       --radius: 8px;
       --max: 1200px;
+    }
+
+    /* Inter (SIL OFL 1.1), alojada localmente em fonts/ */
+    @font-face{
+      font-family:'Inter';
+      font-style:normal;
+      font-display:swap;
+      font-weight:100 900;
+      src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');
+      unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+    }
+    @font-face{
+      font-family:'Inter';
+      font-style:normal;
+      font-display:swap;
+      font-weight:100 900;
+      src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');
+      unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
     }
 
     *{ box-sizing:border-box; }
@@ -327,13 +343,13 @@
       border-color:color-mix(in srgb, var(--accent) 90%, #000);
     }
     .btn.nipe{
-      background:#999;
-      border-color:#999;
+      background:#6b6b6b;
+      border-color:#6b6b6b;
       color:#fff;
     }
     .btn.nipe:hover{
-      background:#777;
-      border-color:#777;
+      background:#555;
+      border-color:#555;
     }
 
     /* Featured articles */
@@ -640,49 +656,68 @@
     .subtitle-lang.on{ display:inline !important; }
     .muted{ color:var(--muted2); }
 
+    /* Acessibilidade: foco visível e link para saltar para o conteúdo */
+    a:focus-visible, button:focus-visible{
+      outline:3px solid var(--brand);
+      outline-offset:2px;
+    }
+    .skip-link{
+      position:absolute;
+      left:-9999px;
+      top:0;
+      z-index:100;
+      background:#fff;
+      color:var(--brand);
+      padding:10px 14px;
+      border:2px solid var(--brand);
+      border-radius:var(--radius);
+    }
+    .skip-link:focus{ left:12px; top:12px; }
+
     /* Small red accents for inline emphasis */
     .accent{ color:var(--accent); font-weight:700; }
   </style>
 </head>
 
-</script>
-
-
 <body>
+  <a class="skip-link" href="#conteudo">
+    <span class="on" data-lang="pt">Saltar para o conteúdo</span>
+    <span data-lang="en">Skip to content</span>
+  </a>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand" aria-label="Nome">
+      <div class="brand">
       </div>
 
       <div class="top-right">
-        <div class="lang" aria-label="Idioma">
-          <button id="btn-pt" class="active" type="button">PT</button>
-          <button id="btn-en" type="button">EN</button>
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <button id="btn-pt" class="active" type="button" lang="pt-PT" aria-pressed="true" title="Português">PT</button>
+          <button id="btn-en" type="button" lang="en" aria-pressed="false" title="English">EN</button>
         </div>
 
         <nav class="nav" aria-label="Navegação principal">
           <a href="#home" data-nav="home">
-            <span data-lang="pt">Início</span>
+            <span class="on" data-lang="pt">Início</span>
             <span data-lang="en">Home</span>
           </a>
           <a href="#about" data-nav="about">
-            <span data-lang="pt">Sobre</span>
+            <span class="on" data-lang="pt">Sobre</span>
             <span data-lang="en">About</span>
           </a>
           <a href="#research" data-nav="research">
-            <span data-lang="pt">Investigação</span>
+            <span class="on" data-lang="pt">Investigação</span>
             <span data-lang="en">Research</span>
           </a>
           <a href="#teaching" data-nav="teaching">
-            <span data-lang="pt">Ensino</span>
+            <span class="on" data-lang="pt">Ensino</span>
             <span data-lang="en">Teaching</span>
           </a>
           <a href="#projects" data-nav="projects">
-            <span data-lang="pt">Projetos</span>
+            <span class="on" data-lang="pt">Projetos</span>
             <span data-lang="en">Projects</span>
           </a>
           <a href="#graduate" data-nav="graduate">
-            <span data-lang="pt">Orientandos</span>
+            <span class="on" data-lang="pt">Orientandos</span>
             <span data-lang="en">Graduate Students</span>
           </a>
         </nav>
@@ -690,14 +725,14 @@
     </div>
   </header>
 
-  <main>
+  <main id="conteudo">
     <!-- HERO / HOME -->
     <section id="home" class="hero">
       <!-- SIDEBAR LEFT -->
       <aside class="card hero-side" aria-label="Perfil e contactos">
         <div class="profile">
           <div style="margin-bottom:8px; margin-top:4px; margin-left:6px;">
-            <img src="images/EEG-logo-2025-Full-Color-Small-RGB-PT.png" alt="Logo Universidade do Minho - EEG" style="max-width:70%; height:auto;" data-lang="pt">
+            <img src="images/EEG-logo-2025-Full-Color-Small-RGB-PT.png" alt="Logo Universidade do Minho - EEG" style="max-width:70%; height:auto;" class="on" data-lang="pt">
             <img src="images/EEG-logo-2025-Full-Color-Small-RGB-EN.png" alt="Logo University of Minho - School of Economics, Management and Political Science" style="max-width:70%; height:auto;" data-lang="en">
           </div>
           <div>
@@ -705,23 +740,23 @@
         </div>
 
         <div class="side-body">
-          <h3 data-lang="pt">Contactos</h3>
+          <h3 class="on" data-lang="pt">Contactos</h3>
           <h3 data-lang="en">Contact</h3>
 
           <div class="kv">
-            <b data-lang="pt">Email</b>
+            <b class="on" data-lang="pt">Email</b>
             <b data-lang="en">Email</b>
             <span><a href="mailto:linda@eeg.uminho.pt">linda@eeg.uminho.pt</a></span>
 
-            <b data-lang="pt">Telefone</b>
+            <b class="on" data-lang="pt">Telefone</b>
             <b data-lang="en">Phone</b>
             <span>+351 253 604 568</span>
 
-            <b data-lang="pt">Morada</b>
+            <b class="on" data-lang="pt">Morada</b>
             <b data-lang="en">Address</b>
-            <span data-lang="pt">EEG · Universidade do Minho · Campus de Gualtar</span>
+            <span class="on" data-lang="pt">EEG · Universidade do Minho · Campus de Gualtar</span>
             <span data-lang="en">School of Economics and Management · University of Minho · Gualtar Campus</span>
-    <span data-lang="pt">4710-057 Braga · Portugal</span>
+    <span class="on" data-lang="pt">4710-057 Braga · Portugal</span>
             <span data-lang="en">4710-057 Braga · Portugal</span>         </div>
         </div>
       </aside>
@@ -735,28 +770,28 @@
                alt="Retrato de Linda Gonçalves Veiga" />
           <div>
             <h1>Linda Gonçalves Veiga</h1>
-            <p class="muted" data-lang="pt">Professora Catedrática</p>
+            <p class="muted on" data-lang="pt">Professora Catedrática</p>
             <p class="muted" data-lang="en">Full Professor</p>
-            <div class="kicker" data-lang="pt">Departamento de Economia<br/>Universidade do Minho</div>
+            <div class="kicker on" data-lang="pt">Departamento de Economia<br/>Universidade do Minho</div>
             <div class="kicker" data-lang="en">Department of Economics<br/>University of Minho</div>
           </div>
         </div>
 
-        <h3 style="margin:12px 0 6px; font-size:12px;" data-lang="pt">Páginas oficiais</h3>
+        <h3 style="margin:12px 0 6px; font-size:12px;" class="on" data-lang="pt">Páginas oficiais</h3>
         <h3 style="margin:12px 0 6px; font-size:12px;" data-lang="en">Official pages</h3>
         <div class="links">
           <a class="btn eeg" href="https://www.eeg.uminho.pt/pt/_layouts/15/UMinho.PortaisUOEI.UI/Pages/userinfo.aspx?p=1814" target="_blank" rel="noopener">EEG</a>
           <a class="btn nipe" href="https://nipe.eeg.uminho.pt/people/linda-goncalves-veiga/" target="_blank" rel="noopener">NIPE</a>
         </div>
 
-        <h3 style="margin:12px 0 6px; font-size:12px;" data-lang="pt">Perfis académicos</h3>
+        <h3 style="margin:12px 0 6px; font-size:12px;" class="on" data-lang="pt">Perfis académicos</h3>
         <h3 style="margin:12px 0 6px; font-size:12px;" data-lang="en">Academic profiles</h3>
         <div class="links">
           <a class="btn" href="http://orcid.org/0000-0003-0160-9486" target="_blank" rel="noopener"><span style="color:#A6CE39; font-weight:700; margin-right:6px;">iD</span>ORCID</a>
-          <a class="btn" href="https://www.scopus.com/authid/detail.uri?authorId=6701821303" target="_blank" rel="noopener"><span style="color:#F8981D; margin-right:6px;">⚡</span>Scopus</a>
-          <a class="btn" href="https://www.webofscience.com/wos/author/record/1444907" target="_blank" rel="noopener"><span style="color:#0078D4; margin-right:6px;">⭐</span>Web of Science</a>
-          <a class="btn" href="https://www.cienciavitae.pt/portal/pt/AD15-63FE-5361" target="_blank" rel="noopener"><span style="color:#007BC1; margin-right:6px;">📋</span>Ciência Vitae</a>
-          <a class="btn" href="https://scholar.google.pt/citations?user=CE8nbLYAAAAJ" target="_blank" rel="noopener"><span style="color:#4285F4; margin-right:6px;">🔍</span>Google Scholar</a>
+          <a class="btn" href="https://www.scopus.com/authid/detail.uri?authorId=6701821303" target="_blank" rel="noopener"><span style="color:#F8981D; margin-right:6px;" aria-hidden="true">⚡</span>Scopus</a>
+          <a class="btn" href="https://www.webofscience.com/wos/author/record/1444907" target="_blank" rel="noopener"><span style="color:#0078D4; margin-right:6px;" aria-hidden="true">⭐</span>Web of Science</a>
+          <a class="btn" href="https://www.cienciavitae.pt/portal/pt/AD15-63FE-5361" target="_blank" rel="noopener"><span style="color:#007BC1; margin-right:6px;" aria-hidden="true">📋</span>Ciência Vitae</a>
+          <a class="btn" href="https://scholar.google.pt/citations?user=CE8nbLYAAAAJ" target="_blank" rel="noopener"><span style="color:#4285F4; margin-right:6px;" aria-hidden="true">🔍</span>Google Scholar</a>
         </div>
 
       </div>
@@ -765,11 +800,11 @@
     <section id="featured" class="section-card" aria-label="Artigos em destaque">
       <div class="section-head">
         <h2>
-          <span data-lang="pt">Artigos em destaque</span>
+          <span class="on" data-lang="pt">Artigos em destaque</span>
           <span data-lang="en">Featured articles</span>
         </h2>
         <a class="btn" href="#research">
-          <span data-lang="pt">Ver todos</span>
+          <span class="on" data-lang="pt">Ver todos</span>
           <span data-lang="en">View all</span>
         </a>
       </div>
@@ -777,7 +812,7 @@
         <div class="two-col">
           <div>
             <h3 class="mini-title">
-              <span data-lang="pt">Mais recentes</span>
+              <span class="on" data-lang="pt">Mais recentes</span>
               <span data-lang="en">Most recent</span>
             </h3>
             <div class="banner-items standalone featured-mini" role="list">
@@ -801,7 +836,7 @@
 
           <div>
             <h3 class="mini-title">
-              <span data-lang="pt">Mais citados</span>
+              <span class="on" data-lang="pt">Mais citados</span>
               <span data-lang="en">Most cited</span>
             </h3>
             <div class="banner-items standalone featured-mini" role="list">
@@ -830,14 +865,14 @@
     <section id="about" class="section-card">
       <div class="section-head">
         <h2>
-          <span data-lang="pt">Sobre</span>
+          <span class="on" data-lang="pt">Sobre</span>
           <span data-lang="en">About</span>
         </h2>
-        <span class="muted" data-lang="pt">biografia e percurso</span>
+        <span class="muted on" data-lang="pt">biografia e percurso</span>
         <span class="muted" data-lang="en">bio and background</span>
       </div>
       <div class="section-body">
-        <div data-lang="pt">
+        <div class="on" data-lang="pt">
           <p style="margin-top:0;">
             <b>Linda Gonçalves Veiga</b> é Professora Catedrática do Departamento de Economia da Universidade do Minho. Doutorada em Economia pela Universidade da Carolina do Sul (EUA), leciona e investiga nas áreas de Economia e Finanças Públicas e Economia Política.
           </p>
@@ -867,16 +902,16 @@
     <section id="research" class="section-card">
       <div class="section-head">
         <h2>
-          <span data-lang="pt">Investigação</span>
+          <span class="on" data-lang="pt">Investigação</span>
           <span data-lang="en">Research</span>
         </h2>
-        <span class="muted" data-lang="pt">publicações</span>
+        <span class="muted on" data-lang="pt">publicações</span>
         <span class="muted" data-lang="en">publications</span>
       </div>
       <div class="section-body">
 
         <h3 class="mini-title" style="margin-top:0;">
-          <span data-lang="pt">Artigos em revistas científicas</span>
+          <span class="on" data-lang="pt">Artigos em revistas científicas</span>
           <span data-lang="en">Journal articles</span>
         </h3>
 
@@ -1048,7 +1083,7 @@
         </div>
 
         <h3 class="mini-title" style="margin-top:18px;">
-          <span data-lang="pt">Livros</span>
+          <span class="on" data-lang="pt">Livros</span>
           <span data-lang="en">Books</span>
         </h3>
 
@@ -1073,7 +1108,7 @@
         </div>
 
         <h3 class="mini-title" style="margin-top:18px;">
-          <span data-lang="pt">Capítulos de livros</span>
+          <span class="on" data-lang="pt">Capítulos de livros</span>
           <span data-lang="en">Book chapters</span>
         </h3>
 
@@ -1129,14 +1164,14 @@
     <section id="teaching" class="section-card">
       <div class="section-head">
         <h2>
-          <span data-lang="pt">Ensino</span>
+          <span class="on" data-lang="pt">Ensino</span>
           <span data-lang="en">Teaching</span>
         </h2>
-        <span class="muted subtitle-lang" data-lang="pt">disciplinas e livros</span>
+        <span class="muted subtitle-lang on" data-lang="pt">disciplinas e livros</span>
         <span class="muted subtitle-lang" data-lang="en">courses and books</span>
       </div>
       <div class="section-body">
-        <div data-lang="pt">
+        <div class="on" data-lang="pt">
           <h3 class="mini-title" style="margin-top:0;">Unidades curriculares lecionadas</h3>
           <div class="item">
             <p class="t">Economia e Finanças Públicas</p>
@@ -1176,18 +1211,18 @@
         </div>
 
         <h3 class="mini-title" style="margin-top:18px;">
-          <span data-lang="pt">Livros pedagógicos</span>
+          <span class="on" data-lang="pt">Livros pedagógicos</span>
           <span data-lang="en">Pedagogical books</span>
         </h3>
         <div class="item">
           <p class="t">
             <a href="https://hdl.handle.net/1822/90840" target="_blank" rel="noopener">
-              <span data-lang="pt">Supervisão das finanças públicas em Timor-Leste: Manual</span>
+              <span class="on" data-lang="pt">Supervisão das finanças públicas em Timor-Leste: Manual</span>
               <span data-lang="en">Public finance oversight in Timor-Leste: Manual</span>
             </a>
           </p>
           <p class="m">
-            <span data-lang="pt">Rocha, Joaquim; Veiga, Linda; Cunha, Ricardo. 2024. Universidade do Minho. Centro de Estudo Jurídicos do Minho (CEJUR). ISBN: 978-989-96672-9-7.</span>
+            <span class="on" data-lang="pt">Rocha, Joaquim; Veiga, Linda; Cunha, Ricardo. 2024. Universidade do Minho. Centro de Estudo Jurídicos do Minho (CEJUR). ISBN: 978-989-96672-9-7.</span>
             <span data-lang="en">Rocha, Joaquim; Veiga, Linda; Cunha, Ricardo. 2024. University of Minho. Centre for Legal Studies of Minho (CEJUR). ISBN: 978-989-96672-9-7.</span>
           </p>
         </div>
@@ -1195,18 +1230,16 @@
         <div class="item">
           <p class="t">
             <a href="https://doi.org/10.1007/978-3-319-06296-9" target="_blank" rel="noopener">
-              <span data-lang="pt">Intergovernmental Fiscal Relations - Questions of Accountability and Autonomy</span>
+              <span class="on" data-lang="pt">Intergovernmental Fiscal Relations - Questions of Accountability and Autonomy</span>
               <span data-lang="en">Intergovernmental Fiscal Relations - Questions of Accountability and Autonomy</span>
             </a>
           </p>
           <p class="m">
-            <span data-lang="pt">Veiga, Linda; Kurian, M.; Ardakanian, R. 2015. Springer. ISBN 978-3-319-06296-9.</span>
+            <span class="on" data-lang="pt">Veiga, Linda; Kurian, M.; Ardakanian, R. 2015. Springer. ISBN 978-3-319-06296-9.</span>
             <span data-lang="en">Veiga, Linda; Kurian, M.; Ardakanian, R. 2015. Springer. ISBN 978-3-319-06296-9.</span>
           </p>
         </div>
 
-      </div>
-        </div>
       </div>
     </section>
 
@@ -1214,15 +1247,15 @@
     <section id="projects" class="section-card">
       <div class="section-head">
         <h2>
-          <span data-lang="pt">Projetos</span>
+          <span class="on" data-lang="pt">Projetos</span>
           <span data-lang="en">Projects</span>
         </h2>
-        <span class="muted" data-lang="pt">coordenação e participação em projetos</span>
+        <span class="muted on" data-lang="pt">coordenação e participação em projetos</span>
         <span class="muted" data-lang="en">coordination and participation</span>
       </div>
 
       <div class="section-body">
-        <div data-lang="pt">
+        <div class="on" data-lang="pt">
           <h3 class="mini-title" style="margin-top:0;">Investigadora Responsável</h3>
 
           <div class="item">
@@ -1352,16 +1385,16 @@
     <section id="graduate" class="section-card">
       <div class="section-head">
         <h2>
-          <span data-lang="pt">Orientandos</span>
+          <span class="on" data-lang="pt">Orientandos</span>
           <span data-lang="en">Graduate Students</span>
         </h2>
-        <span class="muted" data-lang="pt">doutoramento, mestrado e licenciatura</span>
+        <span class="muted on" data-lang="pt">doutoramento, mestrado e licenciatura</span>
         <span class="muted" data-lang="en">phd, msc, and bsc</span>
       </div>
 
       <div class="section-body">
         <!-- PT -->
-        <div data-lang="pt">
+        <div class="on" data-lang="pt">
           <h3 class="mini-title" style="margin-top:0;">Doutoramento</h3>
 
           <div class="item">
@@ -1635,7 +1668,6 @@
       </div>
     </section>
   </main>
-</body>
 
 <script>
   // --- Language toggle (default: PT) ---
@@ -1648,13 +1680,19 @@
     });
     btnPT.classList.toggle("active", lang === "pt");
     btnEN.classList.toggle("active", lang === "en");
+    btnPT.setAttribute("aria-pressed", String(lang === "pt"));
+    btnEN.setAttribute("aria-pressed", String(lang === "en"));
+    document.documentElement.lang = (lang === "en") ? "en" : "pt-PT";
+    try { localStorage.setItem("lang", lang); } catch (e) {}
   }
 
   btnPT.addEventListener("click", () => setLang("pt"));
   btnEN.addEventListener("click", () => setLang("en"));
 
-  // init
-  setLang("pt");
+  // init: língua escolhida anteriormente, ou PT por omissão
+  let savedLang = null;
+  try { savedLang = localStorage.getItem("lang"); } catch (e) {}
+  setLang(savedLang === "en" ? "en" : "pt");
 
   // --- Active nav on scroll (nice-to-have) ---
   const navLinks = document.querySelectorAll(".nav a[data-nav]");
@@ -1670,4 +1708,5 @@
 
   sections.forEach(s => obs.observe(s));
 </script>
+</body>
 </html>
