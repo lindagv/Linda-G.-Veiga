@@ -16,7 +16,7 @@ if git diff --cached --quiet; then
 fi
 
 # Commit com mensagem (use argumento ou mensagem padrão)
-if [ -z "$1" ]; then
+if [ -z "${1:-}" ]; then
   git commit -m "Atualiza site"
 else
   git commit -m "$1"
